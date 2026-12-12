@@ -3,8 +3,8 @@
   Configure SUPABASE_URL and SUPABASE_ANON_KEY below.
   Only the publishable/anon key belongs in browser code. Never use service_role/secret keys here.
 */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://kthdpdpiffgqhabtylls.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_1s4h2WcPsbHJv-mVIj_Srw_CkWHvMoM";
 const supabaseReady = window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const supabaseClient = supabaseReady
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
