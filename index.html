@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Arena</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">♞ CHESS<span>ARENA</span></a>
+  <nav>
+    <a href="#play">Play</a>
+    <a href="#profile">Profile</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </nav>
+  <button id="login-open" class="outline-btn">Sign in</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">YOUR NEXT MOVE STARTS HERE</p>
+      <h1>Think. Play. <em>Conquer.</em></h1>
+      <p class="sub">Sharpen your skills against the computer.</p>
+    </div>
+    <div class="rating-box">
+      <span>♟</span>
+      <div><small>YOUR RATING</small><strong id="rating">1000</strong></div>
+    </div>
+  </section>
+
+  <section class="game-layout" id="play">
+    <div class="board-column">
+      <div class="player-row">
+        <div class="avatar">♟</div>
+        <div class="player-meta"><b>ARENA BOT</b><small>Computer opponent</small></div>
+        <span class="elo-tag" id="bot-elo">1600 ELO</span>
+      </div>
+
+      <div class="board-frame">
+        <div id="board" class="board"></div>
+      </div>
+
+      <div class="player-row">
+        <div class="avatar you">♙</div>
+        <div class="player-meta"><b id="player-name">YOU (GUEST)</b><small id="player-turn">White · Your turn</small></div>
+        <span class="elo-tag" id="player-elo">1000 ELO</span>
+      </div>
+      <div class="board-status">
+        <span id="status">Your turn — make a move.</span>
+        <span id="turn">WHITE TO MOVE</span>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <section class="card">
+        <p class="eyebrow">NEW GAME</p>
+        <h2>Game setup</h2>
+        <div class="label-line">
+          <label for="level">Opponent strength</label>
+          <b id="level-value">1600</b>
+        </div>
+        <input id="level" type="range" min="100" max="3200" step="100" value="1600">
+        <div class="range-caption"><span>100 Beginner</span><span>3200 Elite</span></div>
+        <p class="note">Practice difficulty setting. The current bot is a lightweight demo, not a certified Elo engine.</p>
+        <button id="new-game" class="primary-btn">＋ New game</button>
+        <div class="button-pair">
+          <button id="undo" class="secondary-btn">↶ Undo</button>
+          <button id="flip" class="secondary-btn">⇅ Flip board</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">GAME RECORD</p>
+        <h2>Move history</h2>
+        <div id="moves" class="moves-list">
+          <p class="empty">Your moves will appear here.</p>
+        </div>
+        <button id="resign" class="quiet-btn">Resign game</button>
+      </section>
+    </aside>
+  </section>
+
+  <section class="stats" id="profile">
+    <div class="stat-card"><span>♜</span><div><small>GAMES</small><b id="games">0</b></div></div>
+    <div class="stat-card"><span>♕</span><div><small>WINS</small><b id="wins">0</b></div></div>
+    <div class="stat-card"><span>♔</span><div><small>WIN RATE</small><b id="winrate">—</b></div></div>
+  </section>
+
+  <section class="card leaderboard" id="leaderboard">
+    <p class="eyebrow">THE ARENA</p>
+    <h2>Leaderboard</h2>
+    <div id="leader-rows" class="leader-empty">
+      Guest scores are saved locally. Connect a database for a shared public leaderboard.
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="auth-modal">
+  <div class="modal-card">
+    <button class="close" id="login-close">×</button>
+    <p class="eyebrow">JOIN THE ARENA</p>
+    <h2>Create your profile</h2>
+    <label for="display-name">Display name</label>
+    <input id="display-name" placeholder="Your chess name">
+    <button class="primary-btn" id="demo-signin">Continue as local profile</button>
+    <p id="auth-message">Demo profile only. Online accounts need a backend.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
